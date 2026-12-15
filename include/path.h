@@ -1,7 +1,12 @@
 #ifndef PATH_H
 #define PATH_H
 
+#include <linux/limits.h>
 #include <stddef.h>
+
+#ifndef PATH_MAX
+#define PATH_MAX 4096
+#endif
 
 typedef struct Path Path;
 
