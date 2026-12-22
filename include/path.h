@@ -18,7 +18,9 @@ typedef struct Path Path;
 Path *InitPath(const char *s);
 // Free an owned instance of Path
 void FreePath(Path *p);
-// Return the raw path
+// Return the raw path as a pointer owned by the Path object
+//
+// Returns NULL and sets errno on error
 const char *PathRaw(Path *p);
 // Return the length of the path
 //
