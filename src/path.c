@@ -40,7 +40,7 @@ static int is_length_valid(const char *s) {
 // Resolve a path such that special characters are expanded
 //
 // Expanded characters are ~ and .
-static char *resolve_path(const char *s) {
+static char *resolve_path(char *s) {
   if (s[0] == '~') {
     const char *home_dir = home();
     // Increment s to remove ~, should then start with /
