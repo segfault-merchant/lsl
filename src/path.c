@@ -132,3 +132,11 @@ int PathLength(Path *p) {
 
   return p->len;
 }
+
+#include <sys/stat.h>
+
+bool PathExists(Path *p) {
+  struct stat sb;
+  // If error, file does not exist
+  return stat(p->buf, &sb) == 0 ? true : false;
+}

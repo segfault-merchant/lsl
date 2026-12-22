@@ -2,6 +2,7 @@
 #include "../include/path.h"
 #include "_test_suite.h"
 
+#include <assert.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -293,6 +294,26 @@ static MunitResult test_path_length_handles_max_length(const MunitParameter para
   return MUNIT_OK;
 }
 
+static MunitResult test_path_exist(const MunitParameter params[], void *fixture) {
+  (void)params;
+  (void)fixture;
+
+  Path *p = InitPath("/tmp");
+  assert(PathExists(p));
+
+  return MUNIT_OK;
+}
+
+static MunitResult test_path_does_not_exist(const MunitParameter params[], void *fixture) {
+  (void)params;
+  (void)fixture;
+
+  Path *p = InitPath("/nothing-at-all-123456789");
+  assert(!PathExists(p));
+
+  return MUNIT_OK;
+}
+
 static MunitTest tests[] = {
     TEST(path_init_fails_on_null),
     TEST(path_init_fails_on_empty_string),
@@ -309,6 +330,9 @@ static MunitTest tests[] = {
     TEST(path_length_returns_correct_length),
     TEST(path_length_returns_one_for_single_character),
     TEST(path_length_handles_max_length),
+
+    TEST(path_exist),
+    TEST(path_does_not_exist),
 
     TEST_NULL(),
 };

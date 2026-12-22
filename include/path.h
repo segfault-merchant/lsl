@@ -2,6 +2,7 @@
 #define PATH_H
 
 #include <linux/limits.h>
+#include <stdbool.h>
 #include <stddef.h>
 
 #ifndef PATH_MAX
@@ -26,5 +27,7 @@ const char *PathRaw(Path *p);
 //
 // Return -1 and sets errno on error
 int PathLength(Path *p);
+// Return if the file exists
+bool PathExists(Path *p);
 
 #endif
