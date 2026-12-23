@@ -140,3 +140,14 @@ bool PathExists(Path *p) {
   // If error, file does not exist
   return stat(p->buf, &sb) == 0 ? true : false;
 }
+
+bool PathIsDir(Path *p) {
+  struct stat sb;
+
+  int code = stat(p->buf, &sb); // populate struct
+  if (code != 0) {
+    return false; // doesn't exist
+  }
+
+  return S_ISDIR(sb.st_mode);
+}

@@ -29,5 +29,7 @@ const char *PathRaw(Path *p);
 int PathLength(Path *p);
 // Return if the file exists
 bool PathExists(Path *p);
+// Return if the path is a directory
+bool PathIsDir(Path *p);
 
 #endif
